@@ -89,6 +89,7 @@ assertEquals(dimension.getM2(), 12.4);
 ```
 
 ### Deep Binding
+Deep binding can be accomplished when you have bindings within a binding, note that the example below uses HasValue interface but this can be done without this also.
 
 Dimension.java
 ```java
