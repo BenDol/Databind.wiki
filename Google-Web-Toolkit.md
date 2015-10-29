@@ -8,7 +8,7 @@ First you will need to import the dependency:
 </dependency>
 ```
 
-Now that you have the dependency in your project you can add them to your GWT module.
+Now that you have the dependency in your project you can add the GWT module.
 ```xml
 <inherits name="nz.co.doltech.databind.DataBind" />
 ```
