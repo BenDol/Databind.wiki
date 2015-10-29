@@ -41,7 +41,6 @@ public interface ReflectionBundle {}
 
 Now you can start the [Binding Guide](https://github.com/BenDol/Databind/wiki/Binding-Guide)
 
-<br/>
 ## GWT Examples
 
 ### Map Binding
