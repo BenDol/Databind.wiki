@@ -88,7 +88,7 @@ editor.getM2().setValue("12.4", true);
 assertEquals(dimension.getM2(), 12.4);
 ```
 
-### HasValue Binding
+### Deep Binding
 
 Dimension.java
 ```java
@@ -131,26 +131,40 @@ public class DimensionEditor implements HasValue<Dimension> {
     ...
 }
 ```
+Property.java
+```java
+public class Property {
+   private Dimension dimension;
+   ...
+}
+```
+PropertyEditor.java
+```java
+public class PropertyEditor {
+   private DimensionEditor dimension;
+   ...
+}
+```
 Binding Implementation
 ```java
+// Create a new Property object
+Property property = new Property();
+
 // Create a new Dimension object
 Dimension dimension = new Dimension();
 dimension.setApprox(true);
 dimension.setM2(10.5);
 
-// Create the Dimension editor
-DimensionEditor editor = new DimensionEditor();
+// Set the property Dimension
+property.setDimension(dimension);
+
+// Create the Property editor
+PropertyEditor propertyEditor = new PropertyEditor();
 
 // Bind the Dimension to the DimensionEditor
-Binder.bindObject(dimension).mapTo(editor);
+Binder.bindObject(property).mapTo(propertyEditor);
 
-// You can ensure the values have been bound
-assertTrue(editor.getApprox().getValue());
-assertEquals(editor.getM2().getText(), "10.5");
-
-// Change the editor value
-editor.getM2().setValue("12.4", true);
-
-// Ensure the Dimension has update properly
-assertEquals(dimension.getM2(), 12.4);
+// Now that the property is bound to its property editor
+// the dimension within the property will also be bound to the
+// PropertyEditor's DimensionEditor.
 ```
